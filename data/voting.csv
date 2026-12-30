@@ -1,0 +1,38 @@
+State ID,State Name,Voted,NotVoted,Migrant
+1,Jammu and Kashmir,62.27,37.73,28.85
+2,Himachal Pradesh,96.95,3.05,53.41
+3,Punjab,96,4,60.25
+4,Chandigarh,87.95,12.05,92.52
+5,Uttarakhand,97.33,2.67,53.39
+6,Haryana,97.39,2.61,71.44
+7,Delhi,89.96,10.04,93.6
+8,Rajasthan,98.97,1.03,55.91
+9,Uttar Pradesh,96.68,3.32,55.35
+10,Bihar,98.66,1.34,52.29
+11,Sikkim,97.89,2.11,66.47
+12,Arunachal Pradesh,92.64,7.36,62.1
+13,Nagaland,96.12,3.88,19.03
+14,Manipur,98.74,1.26,30.68
+15,Mizoram,95.25,4.75,63.74
+16,Tripura,98.97,1.03,83.5
+17,Meghalaya,96.37,3.63,32.35
+18,Assam,97.1,2.9,38.95
+19,West Bengal,92.87,7.13,64.94
+20,Jharkhand,98.36,1.64,54.05
+21,Odisha,98.07,1.93,53.58
+22,Chhatisgarh,99.02,0.98,50.11
+23,Madhya Pradesh,98.38,1.62,47.13
+24,Gujarat,95.53,4.47,55.71
+25,Daman and Diu,89.78,10.22,46.8
+26,Dadra and Nagar Ha,96.96,3.04,62.33
+27,Maharashtra,97.93,2.07,56.31
+28,Andhra Pradesh,99.21,0.79,47.42
+29,Karnataka,98.22,1.78,64.39
+30,Goa,95.87,4.13,71.08
+31,Lakshadweep,98.41,1.59,65.43
+32,Kerala,93.75,6.25,85.01
+33,Tamil Nadu,98.32,1.68,59.44
+34,Puducherry,99.15,0.85,52.99
+35,Andaman and Nicoba,95.45,4.55,47.64
+36,Telangana,98.8,1.2,47.21
+0,India,96.08,3.92,56.39
