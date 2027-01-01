@@ -124,9 +124,10 @@ server <- function(input, output) {
   })
   output$age <- renderPlot({
     d <- read_csv("data/pensionsecurityage.csv", show_col_types = FALSE)
-    ggplot(d, aes(age_group, value, colour = migrant_status, group = migrant_status)) +
-      geom_line(linewidth = 1) + geom_point(size = 3) +
-      labs(title = "Pension receipt by age, India", x = "Age", y = "%", colour = NULL) +
+    ggplot(d, aes(factor(age_group), value, fill = factor(migrant_status))) +
+      geom_col(position = "dodge") +
+      labs(title = "Pension receipt by age",
+           x = "Age", y = "% receiving", fill = NULL) +
       theme_minimal(base_size = 13)
   })
 
