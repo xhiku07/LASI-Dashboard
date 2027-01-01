@@ -1,0 +1,13 @@
+name: lasi-dashboard
+title: LASI-Dashboard
+username: xhiku
+account: xhiku
+server: connect.posit.cloud
+hostUrl: https://api.connect.posit.cloud/v1
+appId: 01a2c801-4798-7d81-52c0-64eadbaa0df3
+appGuid:
+bundleId:
+url: https://connect.posit.cloud/xhiku/content/01a2c801-4798-7d81-52c0-64eadbaa0df3
+version: 1
+asMultiple: FALSE
+asStatic: FALSE

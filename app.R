@@ -1,52 +1,65 @@
-install.packages(c("usethis", "gitcreds"))
-usethis::use_git_config(user.name = "xhiku07", user.email = "chikudhok@gmail.com")
-dir.create("data")
-dir.create("docs")
-usethis::create_github_token()
-usethis::use_git()               
-gitcreds::gitcreds_set()         
-usethis::use_github()
-
-# install.packages(c("readr", "dplyr", "tidyr"))
+library(shiny)
+library(bslib)
+library(leaflet)
+library(sf)
 library(readr)
 library(dplyr)
 library(tidyr)
+library(ggplot2)
 
+# Data ------------------------------------------------------------------
 read_long <- function(file) {
-  read_csv(file) |>
+  read_csv(file, show_col_types = FALSE) |>
     pivot_longer(-c(`State ID`, `State Name`),
                  names_to = "indicator", values_to = "value")
 }
-
 data <- bind_rows(read_long("data/migration.csv"),
                   read_long("data/voting.csv"))
-
-print(count(data, indicator), n = Inf)
-
-library(shiny); library(leaflet); library(sf)   # install shiny and leaflet if needed
 states <- readRDS("data/states.rds")
 
-choices <- sort(unique(data$indicator))
+# Dropdown names --------------------------------------------------------
+labels <- c(
+  NonMigrant = "Non-migrants", Migrant = "Migrants",
+  LessThan1YearMig = "Migrant: under 1 year", `1_5YearsMig` = "Migrant: 1-5 years",
+  `6_10YearsMig` = "Migrant: 6-10 years", `11_20YearsMig` = "Migrant: 11-20 years",
+  `21_30YearsMig` = "Migrant: 21-30 years", `31_40YearsMig` = "Migrant: 31-40 years",
+  `41+_YearsMig` = "Migrant: 41+ years",
+  Birth_International = "Born abroad", Birth_Interstate = "Born in another state",
+  Birth_Intrastate = "Migrant born in same state",
+  Resi_International = "Last residence abroad",
+  Resi_Interstate = "Last residence: another state",
+  Resi_Intrastate = "Last residence: same state",
+  Voted = "Voted", NotVoted = "Did not vote"
+)
+choices <- unique(data$indicator)
+names(choices) <- coalesce(labels[choices], choices)
 
+# Map: five groups of roughly equal size --------------------------------
 draw_map <- function(ind) {
   m <- left_join(states, filter(data, indicator == ind), by = "State Name")
-  pal <- colorNumeric("YlGnBu", m$value)
+  breaks <- unique(quantile(m$value, seq(0, 1, 0.2), na.rm = TRUE))
+  pal <- colorBin("YlGnBu", m$value, bins = breaks)
+  
   leaflet(m) |>
     addPolygons(fillColor = pal(m$value), fillOpacity = 0.9, color = "grey40", weight = 1,
                 label = sprintf("%s: %.2f%%", m$`State Name`, m$value),
                 highlightOptions = highlightOptions(weight = 3)) |>
-    addLegend(pal = pal, values = m$value, title = "%")
+    addLegend(pal = pal, values = m$value, title = "%",
+              labFormat = labelFormat(digits = 1))
 }
 
-ui <- fluidPage(
-  titlePanel("State patterns across indicators"),
-  fluidRow(
-    column(6, selectInput("ind", "Indicator A", choices, "NonMigrant"),
-           leafletOutput("map", height = 500)),
-    column(6, selectInput("ind2", "Indicator B", choices, "Voted"),
-           leafletOutput("map2", height = 500))
+# App -------------------------------------------------------------------
+ui <- page_fluid(
+  theme = bs_theme(bootswatch = "flatly"),
+  tags$style(".selectize-dropdown { z-index: 10000 !important; }"),
+  h3("State patterns across indicators", class = "my-3"),
+  layout_columns(
+    card(selectInput("ind", NULL, choices, "NonMigrant"),
+         leafletOutput("map", height = 500)),
+    card(selectInput("ind2", NULL, choices, "Voted"),
+         leafletOutput("map2", height = 500))
   ),
-  plotOutput("bars", height = 700)
+  card(plotOutput("bars", height = 700), min_height = 740)
 )
 
 server <- function(input, output) {
@@ -56,10 +69,9 @@ server <- function(input, output) {
     d <- filter(data, indicator == input$ind, `State Name` != "India")
     ggplot(d, aes(value, reorder(`State Name`, value))) +
       geom_col(fill = "#2c7fb8") +
-      labs(x = "%", y = NULL, title = input$ind) +
+      labs(x = "%", y = NULL, title = names(choices)[choices == input$ind]) +
       theme_minimal(base_size = 13)
   })
 }
 
 shinyApp(ui, server)
-
