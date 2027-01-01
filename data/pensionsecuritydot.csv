@@ -1,0 +1,98 @@
+stateid,migrant_status,value,n
+1 Jammu and Kashmir,Non-migrant,20.193237,1043
+1 Jammu and Kashmir,Migrant,13.776722,423
+1 Jammu and Kashmir,,50,2
+2 Himachal Pradesh,Non-migrant,29.482759,580
+2 Himachal Pradesh,Migrant,19.126507,665
+3 Punjab,Non-migrant,20.717131,754
+3 Punjab,Migrant,24.343258,1143
+3 Punjab,,66.666664,3
+4 Chandigarh,Non-migrant,16.666666,66
+4 Chandigarh,Migrant,18.395061,816
+4 Chandigarh,,0,1
+5 Uttarakhand,Non-migrant,25.042881,584
+5 Uttarakhand,Migrant,20.926756,669
+6 Haryana,Non-migrant,77.5,497
+6 Haryana,Migrant,47.929607,1243
+7 Delhi,Non-migrant,30,74
+7 Delhi,Migrant,30.115274,1083
+7 Delhi,,0,2
+8 Rajasthan,Non-migrant,45.748989,925
+8 Rajasthan,Migrant,37.68116,1173
+8 Rajasthan,,55.555557,14
+9 Uttar Pradesh,Non-migrant,16.751268,1892
+9 Uttar Pradesh,Migrant,12.524558,2345
+9 Uttar Pradesh,,0,8
+10 Bihar,Non-migrant,27.021822,1561
+10 Bihar,Migrant,24.180328,1711
+10 Bihar,,0,6
+11 Sikkim,Non-migrant,28.616352,346
+11 Sikkim,Migrant,16.64168,686
+11 Sikkim,,33.333332,3
+12 Arunachal Pradesh,Non-migrant,3.2345014,371
+12 Arunachal Pradesh,Migrant,1.9769357,608
+13 Nagaland,Non-migrant,15.52795,966
+13 Nagaland,Migrant,17.621145,227
+13 Nagaland,,0,7
+14 Manipur,Non-migrant,14.117647,854
+14 Manipur,Migrant,12.997348,378
+15 Mizoram,Non-migrant,10.617284,405
+15 Mizoram,Migrant,14.788733,712
+15 Mizoram,,33.333332,9
+16 Tripura,Non-migrant,17.365269,168
+16 Tripura,Migrant,25.471699,850
+17 Meghalaya,Non-migrant,20.169491,594
+17 Meghalaya,Migrant,12.014134,284
+17 Meghalaya,,0,5
+18 Assam,Non-migrant,13.52459,1221
+18 Assam,Migrant,12.708601,779
+18 Assam,,0,2
+19 West Bengal,Non-migrant,9.2281876,1193
+19 West Bengal,Migrant,10.84392,2210
+19 West Bengal,,0,3
+20 Jharkhand,Non-migrant,26.502462,1015
+20 Jharkhand,Migrant,21.691792,1194
+20 Jharkhand,,100,1
+21 Odisha,Non-migrant,24.378109,1207
+21 Odisha,Migrant,23.364487,1393
+21 Odisha,,0,1
+22 Chhatisgarh,Non-migrant,20.230474,942
+22 Chhatisgarh,Migrant,24.934727,946
+23 Madhya Pradesh,Non-migrant,24.571428,1401
+23 Madhya Pradesh,Migrant,21.503132,1249
+23 Madhya Pradesh,,,1
+24 Gujarat,Non-migrant,9.3123207,911
+24 Gujarat,Migrant,7.6923075,1146
+24 Gujarat,,11.111111,11
+25 Daman and Diu,Non-migrant,42.25,465
+25 Daman and Diu,Migrant,32.986111,409
+26 Dadra and Nagar Haveli,Non-migrant,38.429752,356
+26 Dadra and Nagar Haveli,Migrant,29.512196,589
+26 Dadra and Nagar Haveli,,66.666664,7
+27 Maharashtra,Non-migrant,7.7172503,1544
+27 Maharashtra,Migrant,7.4949698,1990
+27 Maharashtra,,25,4
+28 Andhra Pradesh,Non-migrant,23.529411,1242
+28 Andhra Pradesh,Migrant,22.621185,1120
+28 Andhra Pradesh,,50,6
+29 Karnataka,Non-migrant,46.969696,725
+29 Karnataka,Migrant,36.536312,1311
+29 Karnataka,,50,2
+30 Goa,Non-migrant,35.016834,358
+30 Goa,Migrant,23.995129,880
+30 Goa,,33.333332,9
+31 Lakshadweep,Non-migrant,17.032967,364
+31 Lakshadweep,Migrant,11.532846,689
+31 Lakshadweep,,0,1
+32 Kerala,Non-migrant,29.376854,338
+32 Kerala,Migrant,24.908424,1917
+32 Kerala,,0,2
+33 Tamil Nadu,Non-migrant,14.108527,1291
+33 Tamil Nadu,Migrant,13.92271,1892
+34 Puducherry,Non-migrant,31.155779,597
+34 Puducherry,Migrant,34.970238,673
+35 Andaman and Nicobar,Non-migrant,16.637478,577
+35 Andaman and Nicobar,Migrant,31.166348,525
+36 Telangana,Non-migrant,21.422377,1156
+36 Telangana,Migrant,20.930233,1034
+36 Telangana,,0,1

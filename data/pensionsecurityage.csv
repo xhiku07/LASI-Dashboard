@@ -1,0 +1,9 @@
+age_group,migrant_status,value,n
+45-54,Non-migrant,0.46678245,9212
+45-54,Migrant,0.34104142,12022
+55-64,Non-migrant,15.672023,7842
+55-64,Migrant,15.76396,10727
+65-74,Non-migrant,45.026344,6263
+65-74,Migrant,43.80928,7802
+75+,Non-migrant,51.558834,2983
+75+,Migrant,50.095604,3661

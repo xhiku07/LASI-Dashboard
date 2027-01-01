@@ -84,7 +84,11 @@ ui <- page_navbar(
             selectInput("pind", NULL, p_choices, "NoPension"),
             layout_columns(
               card(leafletOutput("pmap", height = 700)),
-              card(plotOutput("pbars", height = 700), min_height = 740)))
+              card(plotOutput("pbars", height = 700), min_height = 740)),
+            card(plotOutput("pstack", height = 800), min_height = 840)),
+  nav_panel("Pensions II",
+            card(plotOutput("dot", height = 800), min_height = 840),
+            card(plotOutput("age", height = 400), min_height = 440))
 )
 
 server <- function(input, output) {
@@ -94,6 +98,38 @@ server <- function(input, output) {
   output$bars2 <- renderPlot(draw_bars(input$ind2))
   output$pmap  <- renderLeaflet(draw_map(input$pind, pension))
   output$pbars <- renderPlot(draw_bars(input$pind, pension))
+  output$pstack <- renderPlot({
+    d <- pension |>
+      mutate(type = factor(p_labels[indicator], levels = p_labels),
+             state = reorder(`State Name`, ifelse(indicator == "NoPension", value, 0), sum))
+    ggplot(d, aes(value, state, fill = type)) +
+      geom_col(position = position_fill(reverse = TRUE)) +
+      scale_x_continuous(labels = scales::percent) +
+      scale_fill_manual(values = c("#08519c", "#3182bd", "#6baed6",
+                                   "#bdd7e7", "#fdae6b", "#bdbdbd"), name = NULL) +
+      guides(fill = guide_legend(nrow = 2)) +
+      labs(x = NULL, y = NULL) +
+      theme_minimal(base_size = 13) +
+      theme(legend.position = "bottom")
+  })
+  output$dot <- renderPlot({
+    d <- read_csv("data/pensionsecuritydot.csv", show_col_types = FALSE)
+    d$stateid <- sub("^[0-9]+\\s*", "", d$stateid)
+    ggplot(d, aes(value, reorder(stateid, value))) +
+      geom_line(aes(group = stateid), colour = "grey70") +
+      geom_point(aes(colour = migrant_status, shape = n < 30), size = 3) +
+      scale_shape_manual(values = c(`FALSE` = 16, `TRUE` = 1), name = "n < 30") +
+      labs(title = "Currently receiving a pension", x = "%", y = NULL, colour = NULL) +
+      theme_minimal(base_size = 13)
+  })
+  output$age <- renderPlot({
+    d <- read_csv("data/pensionsecurityage.csv", show_col_types = FALSE)
+    ggplot(d, aes(age_group, value, colour = migrant_status, group = migrant_status)) +
+      geom_line(linewidth = 1) + geom_point(size = 3) +
+      labs(title = "Pension receipt by age, India", x = "Age", y = "%", colour = NULL) +
+      theme_minimal(base_size = 13)
+  })
+
 }
 
 shinyApp(ui, server)
